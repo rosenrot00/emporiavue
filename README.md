@@ -7,6 +7,7 @@ or use the ESPHome SPI path when you specifically want synchronized raw-waveform
 
 | Version | Changes |
 |---|---|
+| 2026.11.1 | Fixed automatic subdevice creation with ESPHome 2026.11 while retaining support for older versions. No YAML changes or SAMD firmware update required. |
 | 2026.10.4 | Added per-CT polarity correction for I2C and SPI and an optional Vue 3 branch-inversion package. No SAMD firmware update required. |
 | 2026.10.3 | Internal SPI firmware RAM optimization for Vue 2 (v1.1) and Vue 3 (v1.2), an enforced 800-byte stack-reserve budget, a polling main loop instead of CPU `WFI` (Vue 3 hard faults on wake-up, #9) and a table-based SPI frame CRC. Sampling, measurement processing and the SPI wire format remain unchanged. SAMD version numbers are unchanged in the corrected rebuild: manually use **Flash SAMD Bundled Firmware** after the ESPHome update. No YAML changes required. |
 | 2026.10.2 | Added a lightweight C++ per-metering-frame callback hook for external components, before aggregation and publication, on both I2C and SPI. Added the GPLv3 project license and third-party notices. No YAML changes or SAMD firmware update required. |

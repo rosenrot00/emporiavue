@@ -2679,7 +2679,12 @@ def _final_validate_esphome_subdevices(config):
             raise cv.Invalid(
                 f"generated {node_type} device ID {device_id} conflicts with esphome.devices"
             )
-        devices.append(DEVICE_SCHEMA({CONF_ID: device_id, CONF_NAME: name}))
+        device_config = {CONF_ID: device_id, CONF_NAME: name}
+        # ESPHome 2026.11 requires an explicit relation; older schemas reject it.
+        # Preserve the original via-device relationship without changing IDs.
+        if "relation" in DEVICE_SCHEMA.schema:
+            device_config["relation"] = "via"
+        devices.append(DEVICE_SCHEMA(device_config))
         existing_device_ids.add(device_id)
 
         device_reference = ID(device_id, type=Device)
